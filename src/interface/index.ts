@@ -10,12 +10,14 @@ export interface IModule {
     _id: string,
     title: string,
     moduleNumber: number,
+    course?: string;
     lecture: ILecture[]
 };
 
 export interface ILecture {
     _id: string,
+    s_no: string;
     title: string,
-    videoUrl: string,
-    pdfNotes: string
+    videoURL: string,
+    pdf_notes: string[]
 };

@@ -5,6 +5,9 @@ import { PlusCircle } from 'lucide-react';
 import React, { useState } from 'react';
 import Swal from 'sweetalert2';
 import LectureList from '../lectureList/LectureList';
+import AddLectureForm from '../lectureForm/AddLectureForm';
+import { useDeleteModuleIdMutation } from '@/redux/api/moduleApi';
+import EditModuleForm from '../moduleForm/EditModuleForm';
 
 interface Props {
     module: IModule[];
@@ -12,23 +15,25 @@ interface Props {
 };
 
 const ModuleList = ({ module, isLoading }: Props) => {
+    const [deleteModule] = useDeleteModuleIdMutation();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editModalOpen, setEditModalOpen] = useState(false);
-    const [editLectureModalOpen, setEditLectureModalOpen] = useState(false);
     const [expandedRow, setExpandedRow] = useState<string | null>(null);
     const [selectedModule, setSelectedModule] = useState<IModule | null>(null);
-    const [selectedLecture, setSelectedLecture] = useState<ILecture | null>(null);
 
     const handleExpandedRow = (id: string) => {
         setExpandedRow(expandedRow === id ? null : id);
     };
-
-    const handleEdit = (module: IModule) => {
+    const handleAddLecture = (module: IModule) => {
+        setIsModalOpen(true);
+        setSelectedModule(module);
+    }
+    const handleEditModule = (module: IModule) => {
         setEditModalOpen(true);
         setSelectedModule(module);
     };
 
-    const handleDelete = (id: string) => {
+    const handleDeleteModule = (id: string) => {
         Swal.fire({
             title: "Are you sure?",
             text: "You won't be able to revert this!",
@@ -39,46 +44,15 @@ const ModuleList = ({ module, isLoading }: Props) => {
             confirmButtonText: "Yes, delete it!"
         }).then(async (result) => {
             if (result.isConfirmed) {
-                // const res = await axiosInstance.delete(`/api/module/${id}`);
-                // refetch();
-                // if (res?.data?.success) {
-                //     Swal.fire({
-                //         title: "Deleted!",
-                //         text: "Module has been deleted.",
-                //         icon: "success"
-                //     });
-                // }
+                const res = await deleteModule(id);
+                if (res?.data?.success) {
+                    Swal.fire({
+                        title: "Deleted!",
+                        text: res?.data?.message,
+                        icon: "success"
+                    });
+                }
             }
-        });
-    };
-
-    const handleEditLecture = (lecture: ILecture) => {
-        setEditLectureModalOpen(true);
-        setSelectedLecture(lecture);
-    };
-
-    const handleDeleteLecture = (id: string) => {
-        Swal.fire({
-            title: "Are you sure?",
-            text: "You won't be able to revert this!",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#3085d6",
-            cancelButtonColor: "#d33",
-            confirmButtonText: "Yes, delete it!"
-        }).then(async (result) => {
-            // if (result.isConfirmed) {
-            //     const res = await axiosInstance.delete(`/api/lecture/${id}`);
-            //     lectureRefecth();
-            //     if (res?.data?.success) {
-            //         Swal.fire({
-            //             title: "Deleted!",
-            //             text: "Lecture has been deleted.",
-            //             icon: "success"
-            //         });
-            //     }
-            // }
-
         });
     };
 
@@ -109,57 +83,26 @@ const ModuleList = ({ module, isLoading }: Props) => {
                                 <td className="px-4 py-2">{module.moduleNumber}</td>
                                 <td className="px-4 py-2 text-center">{module.title}</td>
                                 <td className="px-4 py-2 text-center">
-                                    <div
+                                    <span
                                         className="flex flex-row justify-center gap-3"
                                         onClick={(e) => e.stopPropagation()}
                                     >
                                         <button
-                                            onClick={() => setIsModalOpen(true)}
-                                            className="flex items-center gap-1 text-green-600 hover:underline"
+                                            onClick={() => handleAddLecture(module)}
+                                            className="flex items-center gap-1 text-green-600 cursor-pointer hover:underline"
                                         >
                                             <PlusCircle className="w-4 h-4" />
                                             Add Lecture
                                         </button>
-                                        <button onClick={() => handleDelete(module?._id)} className="text-red-600 hover:underline cursor-pointer">Delete</button>
-                                        <button onClick={() => handleEdit(module)} className="text-blue-600 hover:underline cursor-pointer">Edit</button>
-                                    </div>
+                                        <button onClick={() => handleDeleteModule(module?._id)} className="text-red-600 hover:underline cursor-pointer">Delete</button>
+                                        <button onClick={() => handleEditModule(module)} className="text-blue-600 hover:underline cursor-pointer">Edit</button>
+                                    </span>
                                 </td>
                             </tr>,
 
                             expandedRow === module?._id && (
-                                <LectureList lecture={module?.lecture} isLoading={isLoading} />
-                                // <tr key={`${module?._id}-expanded`}>
-                                //     <td colSpan={3} className="bg-gray-300 border-b border-gray-200">
-                                //         <div className="p-4">
-                                //             <h3 className="text-lg font-semibold mb-2">Lectures:</h3>
-                                //             <ul className="list-disc list-inside space-y-1">
-                                //                 {isLoading ? <Spinner className="w-6 h-6 mx-auto" /> :
-
-                                //                     module?.lecture?.length > 0 ? (
-                                //                         module?.lecture?.map((lecture: ILecture) => (
-                                //                             <li key={lecture?._id} className='flex flex-row justify-between items-center'>
-                                //                                 <a
-                                //                                     href={lecture?.videoUrl}
-                                //                                     target="_blank"
-                                //                                     rel="noopener noreferrer"
-                                //                                     className="text-blue-600 hover:underline"
-                                //                                 >
-                                //                                     {lecture?.title}
-                                //                                 </a>
-                                //                                 <div className='flex flex-row gap-2'>
-                                //                                     <button onClick={() => handleEditLecture(lecture)} className="text-blue-600 hover:underline cursor-pointer">Edit</button>
-                                //                                     <button onClick={() => handleDeleteLecture(lecture?._id)} className="text-red-600 hover:underline cursor-pointer">Delete</button>
-                                //                                 </div>
-                                //                             </li>
-                                //                         ))
-                                //                     ) : (
-                                //                         <p className="text-gray-500">No lectures added yet.</p>
-                                //                     )}
-                                //             </ul>
-                                //         </div>
-                                //     </td>
-                                // </tr>
-                            ),
+                                <LectureList key={module?.title} lecture={module?.lecture} moduleId={module?._id} isLoading={isLoading} />
+                            )
                         ])
                     ) : (
                         <tr>
@@ -172,21 +115,16 @@ const ModuleList = ({ module, isLoading }: Props) => {
             </table>
 
             {/* Add Lecture modal */}
-            {/* {isModalOpen && (
+            {isModalOpen && (
                 <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-                    <AddLectureForm moduleId={expandedRow as string} setIsModalOpen={setIsModalOpen} />
+                    <AddLectureForm moduleId={selectedModule?._id as string} setIsModalOpen={setIsModalOpen} />
                 </Modal>
             )}
             {editModalOpen && (
                 <Modal isOpen={editModalOpen} onClose={() => setEditModalOpen(false)}>
-                    <EditModuleForm courseId={courseId as string} module={selectedModule as IModule} setIsModalOpen={setEditModalOpen} />
+                    <EditModuleForm courseId={selectedModule?.course as string} module={selectedModule as IModule} setIsModalOpen={setEditModalOpen} />
                 </Modal>
             )}
-            {editLectureModalOpen && (
-                <Modal isOpen={editLectureModalOpen} onClose={() => setEditLectureModalOpen(false)}>
-                    <EditLectureForm moduleId={selectedModule?._id as string} lecture={selectedLecture as ILecture} setIsModalOpen={setEditLectureModalOpen} />
-                </Modal>
-            )} */}
         </div>
     );
 };

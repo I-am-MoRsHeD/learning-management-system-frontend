@@ -6,7 +6,7 @@ import { useGetSignleCourseQuery } from "@/redux/api/courseApi";
 import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import AddModuleForm from "../addModuleForm/AddModuleForm";
+import AddModuleForm from "../moduleForm/AddModuleForm";
 import { PlusCircle } from "lucide-react";
 import ModuleList from "../moduleList/ModuleList";
 
