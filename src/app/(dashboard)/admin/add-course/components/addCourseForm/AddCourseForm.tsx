@@ -1,9 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import Spinner from '@/app/shared/spinner/Spinner';
+import { useCreateCourseMutation } from '@/redux/api/courseApi';
 
 interface FormValues {
     thumbnail: FileList,
@@ -13,6 +15,7 @@ interface FormValues {
 };
 
 const AddCourseForm = () => {
+    const [createCourse] = useCreateCourseMutation();
     const { register, handleSubmit, setValue, reset, formState: { errors } } = useForm<FormValues>();
     const [loading, setLoading] = useState(false);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -31,35 +34,32 @@ const AddCourseForm = () => {
     const onSubmit = async (data: FormValues) => {
         setLoading(true);
         const formData = new FormData();
-        formData.append("title", data.title);
-        formData.append("price", data.price.toString());
-        formData.append("description", data.description);
+        const courseData = {
+            title: data.title,
+            price: Number(data.price),
+            description: data.description,
+        }
+        formData.append('data', JSON.stringify(courseData));
 
         if (imageFile) {
-            formData.append("thumbnail", imageFile);
+            formData.append("file", imageFile);
         };
 
-        // try {
-        //     const res = await axiosInstance.post('/api/course', formData, {
-        //         headers: {
-        //             "Content-Type": "multipart/form-data",
-        //         },
-        //     });
-        //     setIsModalOpen(false);
-        //     if (res?.data?.success === true) {
-        //         toast.success("Course added successfully");
-        //         reset();
-        //         setImageFile(null);
-        //         setPreviewUrl(null);
-        //         refetch();
-        //     }
-        // } catch (error) {
-        //     console.error("Upload error:", error);
-        //     toast.error('Something went wrong');
-        //     setIsModalOpen(false);
-        // } finally {
-        //     setLoading(false);
-        // }
+        try {
+            const res = await createCourse(formData);
+            console.log(res);
+            if (res?.data?.statusCode === 200) {
+                toast.success(res?.data?.message);
+                reset();
+                setImageFile(null);
+                setPreviewUrl(null);
+            }
+        } catch (error: any) {
+            console.error("Upload error:", error);
+            toast.error(error?.message as string);
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (

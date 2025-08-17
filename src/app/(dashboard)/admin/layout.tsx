@@ -21,7 +21,7 @@ export default function RootLayout({
                 <div
                     className={`h-screen transition-all duration-500 ease-in-out col-span-12 md:col-span-9 lg:col-span-10`}
                 >
-                    <div className="h-full custom-scrollbar overflow-y-auto overflow-x-hidden py-2">
+                    <div className="h-full custom-scrollbar overflow-x-hidden py-2">
                         <div className="lg:px-4">
                             <Header />
                             {children}

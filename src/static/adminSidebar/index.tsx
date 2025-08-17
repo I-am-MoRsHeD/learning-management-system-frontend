@@ -18,3 +18,11 @@ export const sideMenu: ISideMenu[] = [
         link: '/admin/course-list',
     },
 ];
+
+
+//   const { data } = useGetTasksQuery(undefined, {
+//     // pollingInterval: 30000,
+//     refetchOnFocus: true,
+//     refetchOnMountOrArgChange: true,
+//     refetchOnReconnect: true,
+//   });
