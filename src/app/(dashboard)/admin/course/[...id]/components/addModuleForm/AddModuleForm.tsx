@@ -1,4 +1,5 @@
 import Spinner from '@/app/shared/spinner/Spinner';
+import { useCreateModuleMutation } from '@/redux/api/moduleApi';
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
@@ -8,7 +9,7 @@ interface FormValues {
 }
 
 const AddModuleForm = ({ courseId, setIsModalOpen }: { courseId: string; setIsModalOpen: (value: boolean) => void }) => {
-
+    const [createModule] = useCreateModuleMutation();
     const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>();
     const [loading, setLoading] = useState(false);
 
@@ -17,18 +18,21 @@ const AddModuleForm = ({ courseId, setIsModalOpen }: { courseId: string; setIsMo
             setLoading(true);
             const moduleInfo = {
                 title: data.title,
-                courseId: courseId
+                course: courseId
             };
-            const res = await axiosInstance.post('/api/module', moduleInfo);
-            if (res?.data?.success === true) {
-                toast.success("Module added successfully");
+
+            const res = await createModule(moduleInfo);
+
+            if (res?.data?.statusCode === 201) {
+                toast.success(res?.data?.message);
                 reset();
-                refetch();
                 setIsModalOpen(false);
             };
         } catch (error: unknown) {
             console.log(error);
             toast.error('Something went wrong');
+        } finally {
+            setLoading(false);
         }
     }
 

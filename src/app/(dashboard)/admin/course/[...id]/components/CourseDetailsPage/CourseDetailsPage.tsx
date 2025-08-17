@@ -8,13 +8,15 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import AddModuleForm from "../addModuleForm/AddModuleForm";
 import { PlusCircle } from "lucide-react";
+import ModuleList from "../moduleList/ModuleList";
 
 
 
 const CourseDetailsPage = () => {
     const { id } = useParams();
-    const { data, isLoading } = useGetSignleCourseQuery(id);
+    const { data, isLoading } = useGetSignleCourseQuery(id?.[0]);
     const [isModalOpen, setIsModalOpen] = useState(false);
+
     return (
         <div className="p-5 max-w-6xl mx-auto space-y-8 relative">
             {isLoading ? <Spinner className='h-10 w-10' /> : (
@@ -35,14 +37,14 @@ const CourseDetailsPage = () => {
                 <button onClick={() => setIsModalOpen(true)} className='flex flex-col items-center gap-1 cursor-pointer'><PlusCircle className='w-10 h-10' />Add Module </button>
             </div>
             <div>
-                {/* <ModuleList courseId={id?.[0] as string} /> */}
+                <ModuleList module={data?.data?.module} isLoading={isLoading} />
             </div>
             {isModalOpen && (
                 <Modal
                     isOpen={isModalOpen}
                     onClose={() => setIsModalOpen(false)}
                 >
-                    <AddModuleForm courseId={id as string} setIsModalOpen={setIsModalOpen} />
+                    <AddModuleForm courseId={id?.[0] as string} setIsModalOpen={setIsModalOpen} />
                 </Modal>
             )}
         </div>
