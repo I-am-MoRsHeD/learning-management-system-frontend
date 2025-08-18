@@ -23,7 +23,6 @@ const AddCourseForm = () => {
 
     const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const files = event.target.files;
-        console.log(files?.[0]);
         if (files && files?.length > 0) {
             setPreviewUrl(URL.createObjectURL(files[0]));
             setImageFile(files[0]);
@@ -47,8 +46,8 @@ const AddCourseForm = () => {
 
         try {
             const res = await createCourse(formData);
-            console.log(res);
-            if (res?.data?.statusCode === 200) {
+
+            if (res?.data?.statusCode === 201) {
                 toast.success(res?.data?.message);
                 reset();
                 setImageFile(null);
