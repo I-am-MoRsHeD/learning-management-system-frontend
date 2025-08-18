@@ -1,11 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import jwt from "jsonwebtoken";
 
 const LOGIN = "/";
 const ADMIN_DASH = "/admin/add-course";
-const USER_DASH = "/user/dashboard";
+const USER_DASH = "/user/course";
 
 export function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl;

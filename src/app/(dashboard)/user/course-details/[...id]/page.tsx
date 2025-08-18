@@ -1,9 +1,12 @@
+
 import React from 'react';
+import CourseDetails from '../components/CourseDetails';
 
 const page = () => {
+
     return (
         <div>
-            this is user dashboard
+            <CourseDetails />
         </div>
     );
 };

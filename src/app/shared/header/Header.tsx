@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import Swal from 'sweetalert2';
 import Cookies from 'js-cookie';
 
-const Header = () => {
+const Header = ({ user }: { user: string }) => {
     const [logout] = useLogoutUserMutation();
     const router = useRouter();
 
@@ -42,7 +42,7 @@ const Header = () => {
         <>
             <div className='border-b border-gray-300 rounded-xl'>
                 <div className='max-w-6xl h-14 mx-auto flex flex-row justify-between items-center'>
-                    <h1 className="text-xl font-semibold text-black">Welcome, Admin</h1>
+                    <h1 className="text-xl font-semibold text-black">Welcome, {user}</h1>
                     <button onClick={handleLogout} className='bg-slate-300 text-black py-1.5 px-4 rounded hover:border border-gray-300 hover:text-white hover:bg-black cursor-pointer'>
                         Logout
                     </button>

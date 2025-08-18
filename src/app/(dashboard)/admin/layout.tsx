@@ -23,7 +23,7 @@ export default function RootLayout({
                 >
                     <div className="h-full custom-scrollbar overflow-x-hidden py-2">
                         <div className="lg:px-4">
-                            <Header />
+                            <Header user="Admin" />
                             {children}
                         </div>
                     </div>

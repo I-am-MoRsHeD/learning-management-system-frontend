@@ -16,21 +16,21 @@ interface FormValues {
 const Login = () => {
     const [loginUser] = useLoginUserMutation();
     const [loading, setLoading] = useState(false);
-    const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>();
+    const { register, handleSubmit, formState: { errors } } = useForm<FormValues>();
     const router = useRouter();
 
     const onSubmit = async (data: FormValues) => {
         try {
             setLoading(true);
             const res = await loginUser(data);
-            console.log(res);
+
             if (res?.data?.statusCode === 200) {
                 toast.success(res?.data?.message);
                 if (res?.data?.data?.user?.role === 'ADMIN') {
                     router.push('/admin/add-course');
                 }
                 if (res?.data?.data?.user?.role === 'USER') {
-                    router.push('/user/dashboard');
+                    router.push('/user/course');
                 };
                 Cookies.set('accessToken', res?.data?.data?.accessToken);
                 Cookies.set('refreshToken', res?.data?.data?.refreshToken);
