@@ -5,8 +5,9 @@ import React from 'react';
 import toast from 'react-hot-toast';
 import Swal from 'sweetalert2';
 import Cookies from 'js-cookie';
+import { Menu } from 'lucide-react';
 
-const Header = ({ user }: { user: string }) => {
+const Header = ({ user, handleOpenSidebar }: { user: string; handleOpenSidebar?: () => void; }) => {
     const [logout] = useLogoutUserMutation();
     const router = useRouter();
 
@@ -42,7 +43,10 @@ const Header = ({ user }: { user: string }) => {
         <>
             <div className='border-b border-gray-300 rounded-xl'>
                 <div className='max-w-6xl h-14 mx-auto flex flex-row justify-between items-center px-3 md:px-0'>
-                    <h1 className="text-xl font-semibold text-black">Welcome, {user}</h1>
+                    <div className='flex flex-row gap-3'>
+                        <Menu className='md:hidden' onClick={handleOpenSidebar} />
+                        <h1 className="text-xl font-semibold text-black">Welcome, {user}</h1>
+                    </div>
                     <button onClick={handleLogout} className='bg-slate-300 text-black py-1.5 px-4 rounded hover:border border-gray-300 hover:text-white hover:bg-black cursor-pointer'>
                         Logout
                     </button>

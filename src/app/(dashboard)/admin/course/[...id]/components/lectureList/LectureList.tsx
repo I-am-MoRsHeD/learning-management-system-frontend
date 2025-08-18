@@ -48,7 +48,7 @@ const LectureList = ({ lecture, isLoading, moduleId }: Props) => {
     return (
         <tr>
             <td colSpan={3} className="bg-gray-300 border-b border-gray-200">
-                <div className="p-4 w-[90%] mx-auto">
+                <div className="p-4 md:w-[90%] mx-auto">
                     <h3 className="text-lg font-semibold mb-2">Lectures:</h3>
                     <ul className="list-disc list-inside space-y-1">
                         {isLoading ? (

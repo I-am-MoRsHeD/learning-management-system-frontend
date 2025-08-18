@@ -44,7 +44,7 @@ const CourseCard = () => {
     const handleDelete = (e: React.MouseEvent, id: string) => {
         e.stopPropagation();
         setOpenMenuId(null);
-        
+
         Swal.fire({
             title: "Are you sure?",
             text: "You won't be able to revert this!",
@@ -78,7 +78,7 @@ const CourseCard = () => {
                     <Spinner className="w-4 h-4" />
                 </div>
             ) : data?.data?.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 h-[340px]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 h-[340px] px-2 md:px-0">
                     {(data?.data ?? []).map((course: Partial<ICourse>) => (
                         <div
                             key={course._id}

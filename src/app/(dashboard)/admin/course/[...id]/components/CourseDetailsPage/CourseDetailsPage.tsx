@@ -18,7 +18,7 @@ const CourseDetailsPage = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     return (
-        <div className="p-5 max-w-6xl mx-auto space-y-8 relative">
+        <div className="p-3 md:p-5 max-w-6xl mx-auto space-y-8 relative">
             {isLoading ? <Spinner className='h-10 w-10' /> : (
                 <div className='flex flex-col lg:flex-row w-full mt-5 bg-white rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden'>
                     {data?.data?.thumbnail ? <Image src={data?.data?.thumbnail} alt="placeholder" width={700} height={700} /> : <Spinner className='h-10 w-10' />}
@@ -34,7 +34,7 @@ const CourseDetailsPage = () => {
             {/* module section */}
             <div className='flex flex-row justify-between items-center rounded-b border-b border-gray-300'>
                 <h1>Module List</h1>
-                <button onClick={() => setIsModalOpen(true)} className='flex flex-col items-center gap-1 cursor-pointer'><PlusCircle className='w-10 h-10' />Add Module </button>
+                <button onClick={() => setIsModalOpen(true)} className='flex flex-col items-center gap-1 cursor-pointer'><PlusCircle className='w-5 md:w-7 h-5 md:h-7' />Add Module </button>
             </div>
             <div>
                 <ModuleList module={data?.data?.module} isLoading={isLoading} />

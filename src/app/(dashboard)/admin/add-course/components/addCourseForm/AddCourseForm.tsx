@@ -63,8 +63,8 @@ const AddCourseForm = () => {
     };
 
     return (
-        <div className='w-[70%] mx-auto py-5'>
-            <div className='flex flex-row justify-center items-center mb-8 border-b border-gray-400 pb-2 rounded-xl w-[25%] mx-auto'>
+        <div className='w-[95%] md:w-[70%] mx-auto py-5'>
+            <div className='flex flex-row justify-center items-center mb-8 border-b border-gray-400 pb-2 rounded-xl w-[50%] md:w-[25%] mx-auto'>
                 <h2 className='text-2xl font-semibold'>Add Course</h2>
             </div>
             <form className="w-full px-3" onSubmit={handleSubmit(onSubmit)}>
