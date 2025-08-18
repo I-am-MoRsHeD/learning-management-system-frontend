@@ -41,7 +41,7 @@ const Header = ({ user }: { user: string }) => {
     return (
         <>
             <div className='border-b border-gray-300 rounded-xl'>
-                <div className='max-w-6xl h-14 mx-auto flex flex-row justify-between items-center'>
+                <div className='max-w-6xl h-14 mx-auto flex flex-row justify-between items-center px-3 md:px-0'>
                     <h1 className="text-xl font-semibold text-black">Welcome, {user}</h1>
                     <button onClick={handleLogout} className='bg-slate-300 text-black py-1.5 px-4 rounded hover:border border-gray-300 hover:text-white hover:bg-black cursor-pointer'>
                         Logout

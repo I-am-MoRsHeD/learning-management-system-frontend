@@ -1,6 +1,7 @@
 'use client';
 import { ILecture, IModule } from '@/interface';
 import { useGetSignleCourseQuery } from '@/redux/api/courseApi';
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import React, { useState, useEffect } from 'react';
 
@@ -25,7 +26,6 @@ const Modules = () => {
     const [selectedLecture, setSelectedLecture] = useState<ILecture | null>(null);
     const [search, setSearch] = useState('');
 
-
     useEffect(() => {
         if (!search) return;
 
@@ -46,11 +46,17 @@ const Modules = () => {
 
     return (
         <div className="space-y-7 my-5 w-full">
-            <div className="mt-10 mb-5 pb-2 border-b-[2px] w-full">
+            <Link
+                href={`/user/course-details/${id}`}
+                className='bg-blue-400 rounded-full px-3 py-1 md:py-2 text-white cursor-pointer mx-2 md:mx-0'
+            >
+                Go Back
+            </Link>
+            <div className="mt-10 mb-5 pb-2 border-b-[2px] w-full px-2 md:px-0">
                 <h1 className="text-xl font-bold">{data?.data?.title}</h1>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 px-2 md:px-0">
                 {/*video*/}
                 <div className="w-full">
                     {selectedLecture?.videoURL ? (

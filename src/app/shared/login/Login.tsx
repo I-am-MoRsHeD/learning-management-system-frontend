@@ -44,7 +44,7 @@ const Login = () => {
         }
     }
     return (
-        <div className='flex flex-col justify-center w-[40%] mx-auto h-screen'>
+        <div className='flex flex-col justify-center w-[80%] sm:w-[60%] md:w-[40%] mx-auto h-screen'>
             <h1 className='text-4xl font-bold text-center mb-5'>Login</h1>
             <div className='border border-black rounded-xl w-full'>
                 <div className='p-4 flex flex-col justify-center h-full w-full'>

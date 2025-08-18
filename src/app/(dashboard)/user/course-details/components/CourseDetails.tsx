@@ -18,7 +18,7 @@ const CourseDetails = () => {
     };
 
     return (
-        <div className="p-5 max-w-6xl mx-auto space-y-8 relative">
+        <div className="p-3 md:p-5 max-w-6xl mx-auto space-y-8 relative">
             <Link
                 href="/user/course"
                 className='bg-blue-400 rounded-full px-3 py-2 text-white cursor-pointer'
